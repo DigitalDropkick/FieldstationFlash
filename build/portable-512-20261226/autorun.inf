@@ -1,0 +1,5 @@
+[AutoRun]
+open=2-VM-Windows.exe
+action=Open the FieldStation resource picker
+label=FieldStation 512
+UseAutoPlay=1

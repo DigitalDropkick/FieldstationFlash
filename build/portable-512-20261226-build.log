@@ -1,0 +1,6 @@
+Building linux-amd64
+Windows QEMU and bundled PE dependencies 105
+Building 1-Tools-Windows.exe
+Building 2-VM-Windows.exe
+Building darwin-amd64
+Building darwin-arm64

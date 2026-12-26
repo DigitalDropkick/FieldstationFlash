@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../"><title>FieldStation • Start here</title>
+<link rel="stylesheet" href="Tools/VM-Chooser/sky.css"><link rel="icon" href="Tools/VM-Chooser/orbit.png">
+</head><body><main>
+<header><img src="Tools/VM-Chooser/orbit.png" width="46" alt=""><b>FieldStation</b><span class="tag">OFFLINE LIBRARY</span></header>
+<div class="overline">DIGITAL DROPKICK &nbsp; / &nbsp; ON SITE</div>
+<h1>Keep the host running</h1>
+<p>Open a tool here or run a saved desktop from the drive. Neither path needs a host restart.</p>
+<div class="grid">
+<a class="entry" id="kit" href="OPEN-TOOLS.html"><img src="Tools/VM-Chooser/tools.svg" alt=""><span><small>01 &nbsp; / &nbsp; TOOLBOX</small><b>Open tools ↗</b>Work directly on this computer.</span></a>
+<a class="entry" href="#vm"><img src="Tools/VM-Chooser/vm.svg" alt=""><span><small>02 &nbsp; / &nbsp; MONITOR</small><b>Choose a VM ↓</b>Open a desktop in its own window.</span></a>
+</div>
+<section class="panel">
+<h2 id="vm">VM picker</h2>
+<p>In the drive’s top folder, open <strong id="file">2-VM for your operating system</strong>. Pick the desktop and memory, then select Start. The browser only shows instructions here.</p>
+<div class="links"><span class="link">2-VM-Windows.exe</span><span class="link">2-VM-Linux.sh</span><span class="link">2-VM-Mac.command</span></div>
+<p id="note">Use a trusted computer. If the host blocks the launcher, use the offline tools. Shut down in the VM before ejecting.</p>
+<h2>Repair bench</h2>
+<div class="links">
+<a class="link" href="OPEN-TOOLS.html">Tool library</a><a class="link" href="1-Tools-Linux.html">Linux packages</a>
+<a class="link" href="REPAIR-DESK.html">Repair desk</a><a class="link" href="READY.html">Ready</a>
+<a class="link" href="INCIDENT.html">Incident checklists</a><a class="link" href="FIELD-ATLAS.html">Field Atlas</a>
+<a class="link" href="RADIO.html">Radio</a><a class="link" href="SCOPE.html">Scope</a>
+<a class="link" href="NIGHT-SHIFT.html">Night Shift</a><a class="link" href="ARCADE.html">Arcade</a>
+</div>
+<h2>Drive folders</h2>
+<div class="links"><a class="link" href="Tools/">Tools</a><a class="link" href="My-Tools/">My tools</a>
+<a class="link" href="ISO/">Boot images</a><a class="link" href="ISO-CATALOG.tsv">ISO inventory</a>
+<a class="link" href="Tools/VM-Chooser/README.md">Picker guide</a><a class="link" href="Tools/FieldStation/FIELDSTATION.txt">Boot guide</a>
+<a class="link" href="Tools/WiFi/README.md">Wi-Fi guide</a></div>
+<p>For optional Wi-Fi sharing, open the matching launcher in Tools → Shortcuts. The Acer’s installed picker also offers Onsite Ethernet. For direct hardware access, use the existing Ventoy USB boot menu.</p>
+</section>
+<footer>On a suspect PC use a separate, verified copy of just the tools you need. Keep your saved disks and private network identities on trusted hosts.</footer>
+</main><script>
+const platform = navigator.userAgentData?.platform || navigator.platform || '';
+const system = /^win/i.test(platform) ? 'Windows' : /^mac/i.test(platform) ? 'Mac' : /^linux/i.test(platform) ? 'Linux' : '';
+if(system) {
+ document.getElementById('file').textContent = '2-VM-' + ({Windows:'Windows.exe',Mac:'Mac.command',Linux:'Linux.sh'})[system];
+ document.getElementById('note').textContent = ({
+  Windows:'On x64 Windows, FieldStation uses bundled emulation. Allow time for startup. Ubuntu needs an existing WSL 2 distribution with GUI support and access to the TUF.',
+  Mac:'FieldStation requires an installed x86-64 QEMU with Cocoa. Ubuntu needs the Linux TPM runtime.',
+  Linux:'On x86-64 Linux, choose Run as a Program. If the script opens as text, open a terminal in the drive and run bash ./2-VM-Linux.sh.'
+ })[system] + ' Shut down in the guest before ejecting.';
+ if(system==='Linux') document.getElementById('kit').href='1-Tools-Linux.html';
+}
+</script></body></html>
